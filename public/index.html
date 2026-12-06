@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#44261E" />
+    <title>Biriyani Zone | Share your experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="brand">
+        <div class="brand-mark" id="brandMark">BZ</div>
+        <div>
+          <p class="eyebrow">How was your visit?</p>
+          <h1 id="restaurantName">Biriyani Zone</h1>
+        </div>
+      </header>
+
+      <section class="progress" aria-label="Progress">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span id="stepLabel">Step 1 of 4</span>
+      </section>
+
+      <div id="app" aria-live="polite"></div>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
