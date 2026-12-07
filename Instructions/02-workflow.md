@@ -25,14 +25,9 @@ flowchart TD
 
 1. **Entry.** QR code on receipt/table opens `/r/{restaurant-slug}`.
 2. **Rating.** 1 to 5 stars.
-3. **Questionnaire.** Tappable options, same for all ratings:
-   - How was the food? (great / good / okay / poor)
-   - How was the service?
-   - Ambience, value, cleanliness (optional)
-   - Which dish did you have? (menu list + "other")
-   - Visit type: dine-in, takeaway, delivery
+3. **Questionnaire.** One optional multi-select question, the same for all ratings: "What stood out during your visit?" Options: food, service, ambience, value for money, cleanliness, wait time, order accuracy, packaging / delivery.
 4. **Low-rating extra (rating < 3).** Free-text: "What part didn't you like?" Optional tags (slow service, taste, hygiene, price, staff behaviour, other).
-5. **Draft.** The LLM writes a short first-person draft from the answers. Customer can edit, rewrite, or skip.
+5. **Draft.** The LLM may write a short first-person draft that only mentions the customer's selected aspects. The customer may skip it. The draft must not infer that a selected aspect was good or bad.
 6. **Final screen (identical for all ratings).** Button copies the draft to the clipboard and opens the Google review link. Customer pastes and submits themselves.
 7. **Owner alert.** Triggered when rating < 3, or when any customer chooses "send privately." Saved to DB and sent to Telegram.
 
@@ -41,6 +36,7 @@ flowchart TD
 - The rating threshold controls only: (a) the extra free-text question, and (b) the automatic owner alert.
 - Nothing in the flow hides, delays, or discourages the Google link.
 - Rating 3 sits on the positive side of the threshold for the alert logic (alert only below 3).
+- The questionnaire is the same for every rating; the optional low-rating private feedback is an additional owner channel.
 - Submissions are saved even if the customer abandons before the final screen (mark `completed = false`).
 
 ## Edge cases

@@ -30,3 +30,8 @@ NFC or QR URLs can include tracking parameters:
 
 - `/r/biriyani-zone?src=nfc&table=12`
 - `/r/biriyani-zone?src=qr&table=12`
+
+For temporary external testing, start the app with an isolated submission file and run
+`cloudflared tunnel --url http://127.0.0.1:3000`. The generated HTTPS link is temporary
+and only remains available while the tunnel process is running. Do not use this test
+tunnel for real customer data.

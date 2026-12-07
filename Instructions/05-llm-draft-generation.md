@@ -14,10 +14,7 @@ The LLM turns the customer's own answers into a short draft they can edit. It ne
   "restaurant": {"name": "...", "area": "...", "city": "..."},
   "rating": 4,
   "answers": {
-    "food": "great",
-    "service": "okay",
-    "dish": "Chicken Dum Biryani",
-    "visit_type": "dine_in"
+    "likes": ["food", "service"]
   },
   "free_text": "",
   "language": "en"
@@ -35,7 +32,8 @@ Rules:
   prices, dates, or details of the visit.
 - Match the sentiment of the rating. A 3-star draft should sound mixed,
   not glowing. A 1 or 2-star draft should be factual and calm.
-- Mention the dish by name only if the customer chose one.
+- Mention only selected experience areas. Do not imply those areas were good
+  or bad unless the customer's input says so.
 - Mention the restaurant name or area only if it reads naturally.
 - Do not use marketing language, hashtags, emojis, or keyword lists.
 - Vary sentence structure so drafts do not all sound the same.

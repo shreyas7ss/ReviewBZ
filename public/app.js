@@ -1,10 +1,10 @@
 const state = {
   step: 1,
   rating: 0,
-  answers: {},
+  answers: { likes: [] },
   freeText: "",
   tags: [],
-  visitType: "dine_in",
+  visitType: "unspecified",
   draft: "",
   draftMode: "ai",
   submissionId: null,
@@ -29,7 +29,7 @@ async function init() {
       area: "Bengaluru",
       city: "Bengaluru",
       menuItems: ["Hyderabadi Chicken Dum Biryani", "Boneless Chicken Biryani", "Guntur Chicken Biryani (Boneless)", "Mutton Biryani", "Hyderabadi Veg Biryani", "Mushroom Biryani"],
-      googleReviewUrl: "https://www.google.com/search?q=Biriyani+Zone+Bengaluru+reviews#sv=CAESzQEKuQEStgEKd0FERGJXZWFiV2ktcGJ5ZXU4eV91UlBaT0dCa21tWjZkbVBNQzlDY05yenh1YUdOQ2Q3dTd1dFRGZFNyOVBLb3FNUnNpTHBiZWZtTjBIRV9YYnQteTl1c1hxY0Y0ZXBkNy14NGViaU43Ml9HbnlIRjZWYUxnTUJrEhdva0FWYTZ1d0g4X1J3Y3NQdDZhNWtBbxoiQUhOMEU3R3BKSGtUQ1NOaU00dGNKb0U3M3Jjd3hpZnhrQRIEODA1MRoBMyoAMAA4AUAAGAAgte7n0QxKAhAB"
+      googleReviewUrl: "https://search.google.com/local/writereview?placeid=ChIJzdfv8ooRrjsR81GSQWWyZ68"
     };
   }
   document.title = `${state.restaurant.name} | Share your experience`;
@@ -78,6 +78,7 @@ function renderRating() {
   app.querySelectorAll(".star").forEach((button) => {
     button.addEventListener("click", () => {
       state.rating = Number(button.dataset.rating);
+      state.draft = "";
       render();
     });
   });
@@ -90,61 +91,37 @@ function renderRating() {
   });
 }
 
-function optionGroup(name, label, options, className = "") {
-  return `
-    <div class="question">
-      <span class="question-label">${label}</span>
-      <div class="options-grid ${className}">
-        ${options.map((option) => `
-          <button class="option ${state.answers[name] === option.value ? "selected" : ""}"
-            data-answer="${name}" data-value="${option.value}" type="button">${option.label}</button>
-        `).join("")}
-      </div>
-    </div>`;
-}
-
 function renderQuestions() {
-  const foodOptions = [
-    ["great", "Great"], ["good", "Good"], ["okay", "Okay"], ["poor", "Poor"]
-  ].map(([value, label]) => ({ value, label }));
-  const ratingOptions = [
-    ["great", "Great"], ["good", "Good"], ["okay", "Okay"], ["poor", "Poor"]
-  ].map(([value, label]) => ({ value, label }));
+  const aspects = [
+    ["food", "Food"],
+    ["service", "Service"],
+    ["ambience", "Ambience"],
+    ["value", "Value for money"],
+    ["cleanliness", "Cleanliness"],
+    ["wait_time", "Wait time"],
+    ["order_accuracy", "Order accuracy"],
+    ["packaging", "Packaging / delivery"]
+  ];
 
   app.innerHTML = `
     <section class="card">
-      <h2>A little more detail</h2>
-      <p class="subtitle">This helps make your review specific and useful.</p>
-      ${optionGroup("food", "How was the food?", foodOptions)}
-      ${optionGroup("service", "How was the service?", ratingOptions)}
-      ${optionGroup("ambience", "How was the ambience?", ratingOptions)}
-      ${optionGroup("value", "How was the value?", [
-        { value: "great", label: "Great" }, { value: "good", label: "Good" },
-        { value: "okay", label: "Okay" }, { value: "poor", label: "Poor" }
-      ])}
-      <div class="question">
-        <span class="question-label">Which dish did you have?</span>
-        <div class="options-grid">
-          ${state.restaurant.menuItems.slice(0, 6).map((dish) => `
-            <button class="option ${state.answers.dish === dish ? "selected" : ""}"
-              data-answer="dish" data-value="${dish}" type="button">${dish}</button>`).join("")}
-          <button class="option ${state.answers.dish === "Other" ? "selected" : ""}"
-            data-answer="dish" data-value="Other" type="button">Other</button>
-        </div>
+      <h2>What stood out during your visit?</h2>
+      <p class="subtitle">Select any areas you’d like to mention.</p>
+      <div class="options-grid">
+        ${aspects.map(([value, label]) => `
+          <button class="option ${state.answers.likes.includes(value) ? "selected" : ""}"
+            data-like="${value}" type="button" aria-pressed="${state.answers.likes.includes(value)}">${label}</button>
+        `).join("")}
       </div>
-      ${optionGroup("visitType", "Visit type", [
-        { value: "dine_in", label: "Dine-in" }, { value: "takeaway", label: "Takeaway" },
-        { value: "delivery", label: "Delivery" }
-      ], "three")}
       ${state.rating < 3 ? `
         <div class="question">
-          <span class="question-label">What could we improve?</span>
+          <span class="question-label">What part didn’t go well? (optional)</span>
           <textarea id="freeText" rows="3" placeholder="Tell us what didn't go well (optional)...">${escapeHtml(state.freeText)}</textarea>
         </div>
         <div class="question">
-          <span class="question-label">Choose any that apply</span>
+          <span class="question-label">Choose any that apply (optional)</span>
           <div class="options-grid">
-            ${["Slow service", "Taste", "Hygiene", "Price", "Staff behaviour", "Wait time"].map((tag) =>
+            ${["Slow service", "Taste", "Hygiene", "Price", "Staff behaviour", "Wait time", "Wrong order", "Other"].map((tag) =>
               `<button class="option ${state.tags.includes(tag) ? "selected" : ""}" data-tag="${tag}" type="button">${tag}</button>`
             ).join("")}
           </div>
@@ -155,11 +132,13 @@ function renderQuestions() {
       </div>
     </section>`;
 
-  app.querySelectorAll("[data-answer]").forEach((button) => {
+  app.querySelectorAll("[data-like]").forEach((button) => {
     button.addEventListener("click", () => {
-      const name = button.dataset.answer;
-      state.answers[name] = button.dataset.value;
-      if (name === "visitType") state.visitType = button.dataset.value;
+      const aspect = button.dataset.like;
+      state.answers.likes = state.answers.likes.includes(aspect)
+        ? state.answers.likes.filter((item) => item !== aspect)
+        : [...state.answers.likes, aspect];
+      state.draft = "";
       render();
     });
   });
@@ -191,7 +170,9 @@ async function renderDraft() {
     <section class="card">
       <h2>Your review draft</h2>
       <p class="subtitle">${positiveReview
-        ? "Based only on the options you selected. This draft cannot be rewritten or typed manually."
+        ? state.answers.likes.length
+          ? "This summary only mentions the areas you selected and cannot be edited here."
+          : "No areas selected. You can continue without a draft."
         : "Based only on what you selected. Edit it freely or write your own."}</p>
       ${positiveReview
         ? `<div class="review-preview" id="draftText" role="textbox" aria-readonly="true">Loading draft...</div>`
@@ -228,6 +209,11 @@ async function renderDraft() {
     setStep(4);
   });
 
+  const draftKey = JSON.stringify({
+    rating: state.rating,
+    likes: state.answers.likes,
+    freeText: state.freeText
+  });
   if (state.draftMode === "ai" && !state.draft) {
     try {
       const response = await fetch("/api/drafts", {
@@ -240,8 +226,18 @@ async function renderDraft() {
         })
       });
       const data = await response.json();
+      if (draftKey !== JSON.stringify({
+        rating: state.rating,
+        likes: state.answers.likes,
+        freeText: state.freeText
+      })) return;
       state.draft = data.draft || fallbackDraft();
     } catch {
+      if (draftKey !== JSON.stringify({
+        rating: state.rating,
+        likes: state.answers.likes,
+        freeText: state.freeText
+      })) return;
       state.draft = fallbackDraft();
     }
   }
@@ -257,10 +253,23 @@ async function renderDraft() {
 
 function fallbackDraft() {
   const parts = [];
-  if (state.answers.dish) parts.push(`I had ${state.answers.dish}.`);
-  if (state.answers.food) parts.push(`The food was ${state.answers.food}.`);
-  if (state.answers.service) parts.push(`The service was ${state.answers.service}.`);
-  if (state.answers.ambience) parts.push(`The ambience was ${state.answers.ambience}.`);
+  const labels = {
+    food: "food",
+    service: "service",
+    ambience: "ambience",
+    value: "value for money",
+    cleanliness: "cleanliness",
+    wait_time: "wait time",
+    order_accuracy: "order accuracy",
+    packaging: "packaging or delivery"
+  };
+  const selected = state.answers.likes.map((aspect) => labels[aspect]).filter(Boolean);
+  if (selected.length) {
+    const aspectList = selected.length === 1
+      ? selected[0]
+      : `${selected.slice(0, -1).join(", ")} and ${selected[selected.length - 1]}`;
+    parts.push(`The ${aspectList} stood out during my visit.`);
+  }
   if (state.freeText) parts.push(`What I didn't like: ${state.freeText}`);
   return parts.join("\n");
 }
@@ -284,8 +293,8 @@ function renderFinal() {
           </div>`
         : `${state.draft ? `<div class="review-preview" id="reviewPreview">${escapeHtml(state.draft)}</div>` : ""}
           <div class="actions">
-            <button class="btn btn-secondary" id="copyReview">${state.draft ? "Copy review" : "Copy text"}</button>
-            <button class="btn btn-primary" id="openGoogle">Open Google</button>
+            ${state.draft ? `<button class="btn btn-secondary" id="copyReview">Copy review</button>` : ""}
+            <button class="btn btn-primary" id="openGoogle">${state.draft ? "Open Google" : "Open Google Review"}</button>
           </div>
         `}
     </section>`;
@@ -341,7 +350,7 @@ async function copyReview() {
 }
 
 async function openGoogle() {
-  await copyReview();
+  if (state.draft) await copyReview();
   await completeSubmission("opened_google");
   window.open(state.restaurant.googleReviewUrl, "_blank", "noopener,noreferrer");
 }
