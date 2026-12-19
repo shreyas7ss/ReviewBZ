@@ -34,8 +34,8 @@ Browser -> Backend /api/submissions (rating + answers)
 class DraftProvider(Protocol):
     def generate_draft(self, context: DraftContext) -> DraftResult: ...
 
-class GrokProvider:
-    ...  # xAI API, key from env
+class GeminiProvider:
+    ...  # Gemini generateContent API, key from env
 
 class OtherProvider:
     ...  # drop-in replacement later
@@ -46,7 +46,8 @@ Keep all prompt text and the provider choice in config so the swap is a one-line
 ## Environment variables
 
 ```
-XAI_API_KEY=
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-2.5-flash
 TELEGRAM_BOT_TOKEN=
 DATABASE_URL=
 APP_BASE_URL=
@@ -55,7 +56,7 @@ RATE_LIMIT_PER_HOUR=
 
 ## Security and abuse
 
-- API keys live server-side only. Never call Grok or Telegram from the browser.
+- API keys live server-side only. Never call Gemini or Telegram from the browser.
 - Rate limit by IP and device fingerprint; one submission per QR code per few hours.
 - Validate the restaurant slug server-side.
 - Sanitize free-text before it goes into the LLM prompt (treat it as untrusted input, since it could contain prompt-injection text).

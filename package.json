@@ -9,6 +9,7 @@
     "check": "node --check server.js && node --check public/app.js"
   },
   "dependencies": {
+    "dotenv": "^18.0.10",
     "express": "^5.1.0",
     "qrcode": "^1.5.4"
   }

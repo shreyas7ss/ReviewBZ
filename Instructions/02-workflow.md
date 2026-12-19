@@ -7,41 +7,37 @@ flowchart TD
     A[Customer scans QR] --> B[Landing page: /r/restaurant-slug]
     B --> C[Star rating 1-5]
     C --> D[Questionnaire: food, service, ambience, value, dish]
-    D --> E{Rating < 3?}
-    E -- Yes --> F[Extra free-text: what did you not like?]
-    E -- No --> G[Draft step]
-    F --> G
-    G --> H[LLM drafts from the customer's answers]
-    H --> I[Customer edits, rewrites, or skips]
-    I --> J[Final screen, same for everyone]
-    J --> K[Copy text and open Google review link]
-    J --> L{Rating < 3?}
-    L -- Yes --> M[Also offer: send privately to owner]
-    M --> N[Save to DB + Telegram alert]
-    E -- Yes --> N
+    D --> E{Rating <= 3?}
+    E -- Yes --> F[Optional private owner-feedback details]
+    E -- No --> G[Select positive aspects]
+    F --> H[LLM draft]
+    G --> H
+    H --> I[Customer edits or skips]
+    I --> J[Save submission]
+    J --> K{Rating <= 3?}
+    K -- Yes --> L[Private Telegram alert to owner]
+    J --> M[Same optional Google link for everyone]
 ```
 
 ## Steps
 
 1. **Entry.** QR code on receipt/table opens `/r/{restaurant-slug}`.
 2. **Rating.** 1 to 5 stars.
-3. **Questionnaire.** One optional multi-select question, the same for all ratings: "What stood out during your visit?" Options: food, service, ambience, value for money, cleanliness, wait time, order accuracy, packaging / delivery.
-4. **Low-rating extra (rating < 3).** Free-text: "What part didn't you like?" Optional tags (slow service, taste, hygiene, price, staff behaviour, other).
-5. **Draft.** The LLM may write a short first-person draft that only mentions the customer's selected aspects. The customer may skip it. The draft must not infer that a selected aspect was good or bad.
-6. **Final screen (identical for all ratings).** Button copies the draft to the clipboard and opens the Google review link. Customer pastes and submits themselves.
-7. **Owner alert.** Triggered when rating < 3, or when any customer chooses "send privately." Saved to DB and sent to Telegram.
+3. **Questionnaire.** For ratings of 4 or 5, guests select the parts they enjoyed; no written details are requested. For ratings of 1 to 3, guests can select areas and optionally enter details, a dish, or tags for private owner feedback.
+4. **Draft.** The LLM generates a short first-person draft from the rating and selected options. Writing is optional; the guest may edit or skip the draft. Only treat selected aspects as positive for ratings of 4 or 5; do not invent details.
+5. **Owner feedback.** Ratings of 3 or below are saved and sent privately to the owner through Telegram, including selected topics and optional details.
+6. **Final screen.** Every guest sees the same Google review link, whatever their rating. If a draft exists, the guest can copy it and submit it themselves.
 
 ## Rules
 
-- The rating threshold controls only: (a) the extra free-text question, and (b) the automatic owner alert.
+- Ratings of 3 or below trigger the private owner alert and show optional written feedback fields.
 - Nothing in the flow hides, delays, or discourages the Google link.
-- Rating 3 sits on the positive side of the threshold for the alert logic (alert only below 3).
-- The questionnaire is the same for every rating; the optional low-rating private feedback is an additional owner channel.
+- Rating 3 is included in private owner feedback.
 - Submissions are saved even if the customer abandons before the final screen (mark `completed = false`).
 
 ## Edge cases
 
 - Customer skips the draft: still show the Google link.
-- LLM call fails: show the questionnaire answers as plain bullet text to edit, plus the Google link.
+- LLM call fails or is not configured: explain that the AI draft is unavailable; let the customer write their own text or continue without one, and keep the Google link available.
 - Duplicate submissions: rate limit per device/IP per restaurant.
-- Customer closes the page mid-flow: save partial answers, no alert unless the rating is < 3 and free-text was entered.
+- Customer closes the page mid-flow: save partial answers; ratings of 3 or below trigger the owner alert when submitted.

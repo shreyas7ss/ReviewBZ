@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#F4E8D2" />
+    <meta name="description" content="Share your Biriyani Zone experience and review an AI-assisted draft before posting." />
+    <title>Biriyani Zone | Share your experience</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="brand">
+        <div class="brand-mark" id="brandMark" aria-hidden="true">BZ</div>
+        <div>
+          <p class="eyebrow">Good biryani deserves a good word</p>
+          <h1 id="restaurantName">Biriyani Zone</h1>
+          <p class="brand-location" id="restaurantLocation">Bengaluru</p>
+        </div>
+      </header>
+
+      <section class="progress" aria-label="Progress">
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <span id="stepLabel">Step 1 of 4</span>
+      </section>
+
+      <div id="app" aria-live="polite" aria-busy="true">
+        <section class="card card-loading" aria-label="Loading">
+          <span class="loading-mark" aria-hidden="true"></span>
+          <p>Setting the table...</p>
+        </section>
+      </div>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>

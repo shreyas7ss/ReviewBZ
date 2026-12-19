@@ -21,7 +21,7 @@ CREATE TABLE submissions (
   restaurant_id   UUID REFERENCES restaurants(id),
   rating          SMALLINT CHECK (rating BETWEEN 1 AND 5),
   answers         JSONB,              -- questionnaire answers
-  free_text       TEXT,               -- low-rating complaint text
+  free_text       TEXT,               -- optional private feedback for ratings of 3 or below
   visit_type      TEXT,               -- dine_in | takeaway | delivery
   draft_text      TEXT,               -- LLM draft shown to the customer
   final_action    TEXT,               -- opened_google | sent_private | both | abandoned
@@ -61,5 +61,5 @@ CREATE INDEX ON submissions (restaurant_id, rating);
 ## Notes
 
 - `draft_text` stores what the LLM produced. The customer's edited final text is not stored unless they opt in, since it is posted on Google by them.
-- Keep low-rating submissions forever (they are the owner's improvement log). Review retention for the rest later.
+- Keep owner-feedback submissions forever (they are the owner's improvement log). Review retention for the rest later.
 - Add a `language` column when multilingual support starts.

@@ -1,6 +1,6 @@
 # Review Funnel — Biryani Restaurant
 
-A website where a customer rates a restaurant, answers a short questionnaire, gets an AI-assisted draft of their own review, and posts it to Google. Low ratings also alert the owner on Telegram and are stored in our database.
+A standalone restaurant feedback tool where a customer rates a restaurant, answers a short questionnaire, and gets an optional AI-assisted review draft. Ratings of 3 or below are sent privately to the owner through Telegram; every rating retains the same optional Google review link.
 
 ## Files
 
@@ -20,8 +20,8 @@ A website where a customer rates a restaurant, answers a short questionnaire, ge
 
 1. **Everyone gets the Google review link**, whatever their rating. The rating changes the extra questions and the owner alert, not access to Google.
 2. **The LLM drafts, the customer decides.** Drafts are built only from the customer's own answers. They edit and post from their own Google account.
-3. **Low ratings add a private channel**, not a replacement for the public one.
-4. **LLM provider is swappable.** Grok first, behind a thin interface.
+3. **Ratings of 3 or below are owner feedback.** They are sent privately through Telegram, while the same optional Google link remains available to everyone.
+4. **LLM provider is swappable.** Gemini is the current provider, behind a thin interface.
 
 ## Open questions
 

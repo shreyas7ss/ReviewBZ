@@ -6,12 +6,12 @@
 - [ ] Low-rating free-text step
 - [ ] Final screen with Google review link (same for everyone)
 - [ ] Save submissions to DB
-- [ ] Telegram bot + owner linking + alert for rating < 3
+- [ ] Telegram bot + owner linking + alert for ratings <= 3
 - [ ] QR code generator per restaurant
 - [ ] Basic rate limiting
 
 ## Phase 2: Draft assistant
-- [ ] `DraftProvider` interface + Grok implementation
+- [ ] `DraftProvider` interface + Gemini implementation
 - [ ] Draft prompt and JSON output validation
 - [ ] Editable draft UI with "rewrite myself" and "skip"
 - [ ] Copy-to-clipboard + open Google link
@@ -19,7 +19,7 @@
 - [ ] Prompt test set (see `05-llm-draft-generation.md`)
 
 ## Phase 3: Owner insights
-- [ ] Owner dashboard: low-rating inbox, resolved/unresolved
+- [ ] Owner dashboard: private-feedback inbox, resolved/unresolved
 - [ ] `/resolve` command in Telegram
 - [ ] Trends by category (food, service, etc.) over time
 - [ ] Weekly digest message

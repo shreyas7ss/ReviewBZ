@@ -8,7 +8,7 @@ The original sketch had two features that conflict with platform and consumer-pr
 
 **Problem:** Google's policy prohibits discouraging negative reviews or selectively soliciting positive ones. Reports indicate Google can remove reviews, block new reviews, or show warnings on the profile for this.
 
-**Design rule:** every customer sees the same Google review link on the final screen. Low raters additionally see a "send privately to the owner" option next to it.
+**Design rule:** this tool collects customer feedback for the restaurant. Every customer sees the same Google review link on the final screen; ratings of 3 or below are also sent privately to the owner through Telegram. The private owner-feedback channel is additional and does not remove or delay the public link.
 
 ## 2. AI-generated reviews
 
@@ -42,7 +42,7 @@ Google's policy says merchants shouldn't request that specific content be includ
 - [ ] No auto-posting
 - [ ] No incentive language anywhere in the UI or messages
 - [ ] Draft prompt forbids invented details
-- [ ] Low-rating alerts never hide or delay the Google link
+- [ ] Ratings of 3 or below are sent privately to the owner without hiding or delaying the Google link
 - [ ] No scripted or required wording in any review request
 
 Sources are in `08-sources.md`.

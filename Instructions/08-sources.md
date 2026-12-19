@@ -14,7 +14,7 @@
 - Crowell & Moring client alert: https://www.crowell.com/en/insights/client-alerts/final-rule-announced-the-ftc-strengthens-its-enforcement-capacity-against-deceptive-reviews-and-testimonials
 
 ## Technical docs
-- xAI chat completions: https://docs.x.ai/docs/guides/chat-completions
+- Gemini API generateContent: https://ai.google.dev/api/generate-content
 - Telegram Bot API: https://core.telegram.org/bots/api
 - schema.org Restaurant: https://schema.org/Restaurant
 
