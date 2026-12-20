@@ -4,11 +4,11 @@ The original sketch had two features that conflict with platform and consumer-pr
 
 ## 1. Review gating
 
-**Original idea:** rating >= 3 goes to Google, rating < 3 goes only to the owner.
+**Original idea:** use customer sentiment to decide whether to send them to Google or to the owner.
 
 **Problem:** Google's policy prohibits discouraging negative reviews or selectively soliciting positive ones. Reports indicate Google can remove reviews, block new reviews, or show warnings on the profile for this.
 
-**Design rule:** this tool collects customer feedback for the restaurant. Every customer sees the same Google review link on the final screen; ratings of 3 or below are also sent privately to the owner through Telegram. The private owner-feedback channel is additional and does not remove or delay the public link.
+**Design rule:** the first screen offers two equal, voluntary options: Google review help or a private manager message. Do not request a star rating before the choice, and do not use selected topics to hide, delay, or change access to Google.
 
 ## 2. AI-generated reviews
 
@@ -17,7 +17,7 @@ The original sketch had two features that conflict with platform and consumer-pr
 **Problem:** the FTC's 2024 rule on fake reviews covers reviews that misrepresent who wrote them, including AI-generated ones, and carries per-violation civil penalties. Google also says it prohibits content that isn't a genuine experience. The FTC rule is US law; India-specific rules have not been checked.
 
 **Design rules:**
-- The LLM only drafts, using the customer's own answers.
+- The LLM only suggests editable text from topics the customer selected.
 - The customer can edit, rewrite fully, or skip the draft.
 - The customer posts from their own Google account. We never post on their behalf.
 - Never invent dishes, staff names, or details the customer didn't give.
@@ -26,7 +26,7 @@ The original sketch had two features that conflict with platform and consumer-pr
 
 Google's policy says merchants shouldn't request that specific content be included in reviews. Stuffing SEO keywords into drafts would push toward this.
 
-**Design rule:** get specificity from real questions ("which biryani did you have?") instead of injecting keywords. SEO work happens on our own restaurant page and the Business Profile (see `05-llm-draft-generation.md`).
+**Design rule:** don't require specific wording or SEO keywords. The current topic chips and AI-generated suggestion may still be considered a request for specific review content; verify this design against Google's current policy before public launch. The customer must remain free to ignore, edit, or skip the draft. SEO work happens on the restaurant's own page and Business Profile (see `05-llm-draft-generation.md`).
 
 ## 4. Other Google rules to respect
 
@@ -37,12 +37,14 @@ Google's policy says merchants shouldn't request that specific content be includ
 
 ## Compliance checklist (use in QA)
 
-- [ ] Same Google link shown for all ratings
+- [ ] Two equal options shown before asking about the experience
+- [ ] No star rating collected before or during path selection
+- [ ] Google action is never hidden, delayed, or changed based on answers
 - [ ] Draft is editable and skippable
 - [ ] No auto-posting
 - [ ] No incentive language anywhere in the UI or messages
 - [ ] Draft prompt forbids invented details
-- [ ] Ratings of 3 or below are sent privately to the owner without hiding or delaying the Google link
+- [ ] Private manager messages are voluntary and are not tied to Google review selection
 - [ ] No scripted or required wording in any review request
 
 Sources are in `08-sources.md`.

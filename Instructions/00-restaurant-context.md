@@ -72,7 +72,7 @@ Sample prices seen on listings (may be outdated and outlet-specific): Guntur Chi
 - Friendly, efficient staff
 - Clean, simple setup (Kudlu Gate)
 
-## Recurring complaints (useful for the low-rating questionnaire)
+## Recurring complaints in older reviews (background only)
 - Inconsistent quality day to day (dry biryani, too oily or heavy masala)
 - Wrong order delivered or substituted
 - Chicken freshness doubts
@@ -80,7 +80,7 @@ Sample prices seen on listings (may be outdated and outlet-specific): Guntur Chi
 - Some mentions of cleanliness
 - A customer who said feedback sent to the restaurant got no reply
 
-## Questionnaire suggestions for Biryani Zone
+## Historical questionnaire research (not the current workflow)
 
 These are my suggestions based on the review themes above, not facts from the owner.
 
@@ -93,7 +93,7 @@ These are my suggestions based on the review themes above, not facts from the ow
 - Cleanliness
 - Value for money
 - Visit type: dine-in / takeaway / delivery
-- Low rating only: free text plus tags (taste, freshness, wrong order, slow, hygiene, staff, price)
+- Current flow does not collect a rating or use rating-based routing.
 
 ## Brand and theme (from the table stand design)
 
@@ -136,10 +136,10 @@ Source: the uploaded "Slanted table stand (portrait)" PDF, 600 x 900 pt (2:3). T
 - Food-first, no stock photos
 
 **What this means for the website**
-- Reuse the same palette, serif and sans pairing, and the logo badge at the top of every screen
-- Landing screen echoes the stand: logo, "Good biryani deserves a good word.", gold stars as the rating control
-- Maroon for primary buttons, terracotta for secondary text and links, cream for backgrounds
-- Make the first screen's copy consistent with the stand: it says "Review us on Google", so show a visible "Skip and go straight to Google" link on the first screen (see `01-compliance-and-policy.md`)
+- Reuse the same palette, serif and sans pairing, and the logo badge on the welcome screen
+- The current welcome screen offers equal Google review and private manager-message paths before asking about the experience
+- The Google path has topic chips from both liked and improvement groups; a topic must be selected to request an AI draft, but none are preselected
+- Maroon for primary buttons and cream for backgrounds
 
 ## Languages
 - English, Kannada, Hindi (to confirm). Bengaluru customers commonly use all three.

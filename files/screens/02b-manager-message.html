@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biriyani Zone: Manager path: message</title>
+<style>
+
+@font-face{font-family:'Poppins';font-weight:400;src:url(../fonts/poppins-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:500;src:url(../fonts/poppins-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Poppins';font-weight:600;src:url(../fonts/poppins-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-style:normal;src:url(../fonts/cormorant-garamond-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-weight:600;font-style:italic;src:url(../fonts/cormorant-garamond-latin-600-italic.woff2) format('woff2')}
+
+body{margin:0;font-family:'Poppins',system-ui,sans-serif}
+input,textarea{font-family:'Poppins',system-ui,sans-serif}
+input::placeholder,textarea::placeholder{color:#7A6355;opacity:1}
+</style>
+</head>
+<body>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #6E2E22; padding: 8px 16px 16px; display: flex; flex-direction: column; font-family: 'Poppins', system-ui, sans-serif">
+
+<div style="display: flex; align-items: center; height: 52px">
+<a href="01-welcome.html" aria-label="Back" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; text-decoration: none">
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F6E7D0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+</a>
+</div>
+
+<div style="flex: 1; margin-top: 6px; background: #F7EBD8; border-radius: 28px; padding: 24px 20px 18px; box-sizing: border-box; display: flex; flex-direction: column; min-height: 0">
+
+<h1 style="margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 600; font-size: 30px; line-height: 1.1; color: #3A1D14">Need something fixed?</h1>
+<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.45; color: #5E4034">Tell us now. Our team gets it instantly and will act on it.</p>
+
+<label for="msg" style="margin-top: 18px; font-size: 13px; font-weight: 600; color: #3A1D14">What is the issue?</label>
+<textarea id="msg" placeholder="For example: wrong order, long wait, cleanliness. Add your table number so we can find you fast." style="margin-top: 6px; box-sizing: border-box; width: 100%; height: 150px; resize: none; border: 1.5px solid #CDB594; border-radius: 14px; background: #FFFAF0; padding: 14px; font-size: 15px; line-height: 1.5; color: #3A1D14"></textarea>
+
+<label for="nm" style="margin-top: 14px; font-size: 13px; font-weight: 600; color: #3A1D14">Name <span style="font-weight: 400; color: #5E4034">(optional)</span></label>
+<input id="nm" type="text" placeholder="Your name" style="margin-top: 6px; box-sizing: border-box; width: 100%; height: 50px; border: 1.5px solid #CDB594; border-radius: 14px; background: #FFFAF0; padding: 0 14px; font-size: 15px; color: #3A1D14">
+
+<label for="ph" style="margin-top: 14px; font-size: 13px; font-weight: 600; color: #3A1D14">Phone <span style="font-weight: 400; color: #5E4034">(optional, if you want a reply)</span></label>
+<input id="ph" type="tel" placeholder="Phone number" style="margin-top: 6px; box-sizing: border-box; width: 100%; height: 50px; border: 1.5px solid #CDB594; border-radius: 14px; background: #FFFAF0; padding: 0 14px; font-size: 15px; color: #3A1D14">
+
+<div style="flex: 1"></div>
+
+<a href="03b-manager-sent.html" style="height: 56px; border-radius: 16px; background: #6E2E22; color: #FFF6E6; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; text-decoration: none">Send to our team now</a>
+</div>
+</div>
+
+</body>
+</html>

@@ -2,18 +2,17 @@
 
 ## Phase 1: MVP (no LLM)
 - [ ] Restaurant record + slug route `/r/{slug}`
-- [ ] Rating screen and questionnaire (all ratings see the same questions)
-- [ ] Low-rating free-text step
-- [ ] Final screen with Google review link (same for everyone)
-- [ ] Save submissions to DB
-- [ ] Telegram bot + owner linking + alert for ratings <= 3
+- [ ] Welcome screen with equal Google and manager choices
+- [ ] Topic selection with liked and improvement groups
+- [ ] Private manager message form with optional contact details
+- [ ] Save manager messages and notify the configured Telegram group
 - [ ] QR code generator per restaurant
 - [ ] Basic rate limiting
 
 ## Phase 2: Draft assistant
 - [ ] `DraftProvider` interface + Gemini implementation
 - [ ] Draft prompt and JSON output validation
-- [ ] Editable draft UI with "rewrite myself" and "skip"
+- [ ] Editable topic-based draft UI with manual-writing fallback
 - [ ] Copy-to-clipboard + open Google link
 - [ ] Fallback when the LLM fails
 - [ ] Prompt test set (see `05-llm-draft-generation.md`)
@@ -35,5 +34,5 @@
 
 ## Definition of done for launch
 - [ ] Everything in the compliance checklist (`01-compliance-and-policy.md`) passes
-- [ ] Owner has tested the Telegram alerts end to end
+- [ ] Manager group has tested Telegram notifications end to end
 - [ ] QR code tested on real phones, at the restaurant, on slow mobile data

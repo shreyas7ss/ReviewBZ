@@ -1,6 +1,6 @@
 # Review Funnel
 
-Mobile-first restaurant feedback tool built for Biriyani Zone at `/r/biriyani-zone`. Ratings of 3 or below are sent privately to the owner through Telegram; every guest retains the same optional Google review link.
+Mobile-first restaurant feedback tool built for Biriyani Zone at `/r/biriyani-zone`. Guests choose between Google review help and a private manager message before sharing any feedback. The Google path offers editable Gemini draft help; the manager path sends an optional private message to the configured Telegram group.
 
 ## Run locally
 
@@ -20,14 +20,13 @@ Optional environment variables:
 - `APP_BASE_URL`
 - `GEMINI_API_KEY`, `GEMINI_MODEL`
 - `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` (`TELEGRAM_OWNER_CHAT_ID` is also supported)
-- `REVIEW_ALERT_THRESHOLD` (defaults to `3`, valid values are `1` through `5`)
 - `RATE_LIMIT_PER_HOUR`
 
-Edit the ignored `.env` file and add your Gemini API key, then restart with `npm start`. If `.env` is missing, copy `.env.example` first. The default model is `gemini-2.5-flash`; override it with `GEMINI_MODEL` if needed. Keep `.env` private and never put provider keys in frontend code.
+Edit the ignored `.env` file and add your Gemini API key, then restart with `npm start`. The default model is `gemini-2.5-flash`; override it with `GEMINI_MODEL` if needed. Keep `.env` private and never put provider keys in frontend code.
 
-To enable private Telegram alerts, add `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` to `.env`. By default, ratings of 3 or below trigger an alert; set `REVIEW_ALERT_THRESHOLD` to change the cutoff. The bot must be started by the owner first. See `Instructions/06-telegram-alerts.md` for setup details. If a bot token was shared in chat, revoke it with BotFather and use a newly generated token.
+To notify the manager group about private messages, add `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` to `.env`. Add the bot to the group and grant it permission to send messages. See `Instructions/06-telegram-alerts.md` for setup details. If a bot token was shared in chat, revoke it with BotFather and use a newly generated token.
 
-Submissions are stored in `data/submissions.json`. Gemini draft generation and Telegram alerts remain disabled until their environment variables are configured.
+Manager messages are stored in `data/submissions.json`. Gemini draft generation and Telegram notifications remain unavailable until their environment variables are configured.
 
 QR code: `http://localhost:3000/api/qr`
 

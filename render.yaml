@@ -17,5 +17,3 @@ services:
         sync: false
       - key: TELEGRAM_CHAT_ID
         sync: false
-      - key: REVIEW_ALERT_THRESHOLD
-        value: "3"

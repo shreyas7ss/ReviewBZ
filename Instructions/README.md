@@ -1,6 +1,6 @@
 # Review Funnel — Biryani Restaurant
 
-A standalone restaurant feedback tool where a customer rates a restaurant, answers a short questionnaire, and gets an optional AI-assisted review draft. Ratings of 3 or below are sent privately to the owner through Telegram; every rating retains the same optional Google review link.
+A standalone restaurant feedback tool where guests choose either Google review help or a private manager message. The Google path offers an editable AI-assisted draft from guest-selected topics; the manager path sends an optional private message to the manager group.
 
 ## Files
 
@@ -18,9 +18,9 @@ A standalone restaurant feedback tool where a customer rates a restaurant, answe
 
 ## Key design decisions
 
-1. **Everyone gets the Google review link**, whatever their rating. The rating changes the extra questions and the owner alert, not access to Google.
-2. **The LLM drafts, the customer decides.** Drafts are built only from the customer's own answers. They edit and post from their own Google account.
-3. **Ratings of 3 or below are owner feedback.** They are sent privately through Telegram, while the same optional Google link remains available to everyone.
+1. **Two equal paths.** Guests choose between public Google review help and private manager feedback before describing their experience.
+2. **The LLM suggests, the customer decides.** Drafts use only selected topics, remain editable, and are posted by the customer if they choose.
+3. **Private manager messages are voluntary.** Messages go to the configured Telegram group and are independent of Google review selection.
 4. **LLM provider is swappable.** Gemini is the current provider, behind a thin interface.
 
 ## Open questions
@@ -28,5 +28,5 @@ A standalone restaurant feedback tool where a customer rates a restaurant, answe
 - Restaurant details (see `00-restaurant-context.md`)
 - One restaurant or many (multi-tenant from day one?)
 - Languages for the questionnaire (English, Kannada, Hindi, Telugu, ...)
-- Who owns the Google Business Profile access (needed to copy the official review link)
+- Who owns the Google Business Profile access (needed to configure the official review link)
 - Local legal check on AI-assisted reviews (the FTC rule is US law; India-specific rules not verified)

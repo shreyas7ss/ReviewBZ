@@ -4,40 +4,41 @@
 
 ```mermaid
 flowchart TD
-    A[Customer scans QR] --> B[Landing page: /r/restaurant-slug]
-    B --> C[Star rating 1-5]
-    C --> D[Questionnaire: food, service, ambience, value, dish]
-    D --> E{Rating <= 3?}
-    E -- Yes --> F[Optional private owner-feedback details]
-    E -- No --> G[Select positive aspects]
-    F --> H[LLM draft]
-    G --> H
-    H --> I[Customer edits or skips]
-    I --> J[Save submission]
-    J --> K{Rating <= 3?}
-    K -- Yes --> L[Private Telegram alert to owner]
-    J --> M[Same optional Google link for everyone]
+    A[Customer scans QR] --> B[Welcome: two equal choices]
+    B --> C[Google review path]
+    B --> D[Private manager message path]
+    C --> E[Select liked and could-be-better topics]
+    E --> F[Gemini creates an editable draft]
+    F --> G[Customer edits or skips draft]
+    G --> H[Copy draft and open Google]
+    D --> I[Write required message; name and phone optional]
+    I --> J[Save message and notify manager group in Telegram]
+    J --> K[Confirmation]
 ```
 
 ## Steps
 
-1. **Entry.** QR code on receipt/table opens `/r/{restaurant-slug}`.
-2. **Rating.** 1 to 5 stars.
-3. **Questionnaire.** For ratings of 4 or 5, guests select the parts they enjoyed; no written details are requested. For ratings of 1 to 3, guests can select areas and optionally enter details, a dish, or tags for private owner feedback.
-4. **Draft.** The LLM generates a short first-person draft from the rating and selected options. Writing is optional; the guest may edit or skip the draft. Only treat selected aspects as positive for ratings of 4 or 5; do not invent details.
-5. **Owner feedback.** Ratings of 3 or below are saved and sent privately to the owner through Telegram, including selected topics and optional details.
-6. **Final screen.** Every guest sees the same Google review link, whatever their rating. If a draft exists, the guest can copy it and submit it themselves.
+1. **Entry.** A QR code on a receipt or table opens `/r/{restaurant-slug}`.
+2. **Choose a path.** Show two visually identical choices: "Leave a Google Review" and "Message Our Manager." Do not ask for a rating or about the visit before these choices.
+3. **Google review path.** Let the guest select any topics from both "What you liked" and "What could be better." Nothing is preselected. Require at least one selection to request a draft.
+4. **Draft.** Gemini creates a short first-person suggestion only from selected topics. The guest can edit it, write their own, or skip it. The guest copies the text and posts it themselves; never post automatically.
+5. **Manager path.** The guest enters a required message and may add their name and phone number. Save the message and send it to the manager Telegram group, including the restaurant branch and time.
+6. **Confirmation.** Confirm the private message was sent. If saving succeeds but Telegram notification fails or is unconfigured, say so and direct the guest to speak to staff.
 
 ## Rules
 
-- Ratings of 3 or below trigger the private owner alert and show optional written feedback fields.
-- Nothing in the flow hides, delays, or discourages the Google link.
-- Rating 3 is included in private owner feedback.
-- Submissions are saved even if the customer abandons before the final screen (mark `completed = false`).
+- Both choices appear before collecting any sentiment or visit details; their visual weight stays equal.
+- Never ask for a star rating or use rating, sentiment, or selected topics to hide, delay, or change access to Google.
+- Topic chips include both positive and improvement groups. The guest controls the selection; no topics are preselected.
+- Drafts use only the selected topics, remain editable, and are never posted automatically.
+- Manager messages are private, rate-limited, and sent to the configured Telegram group. Name and phone are optional.
+- Keep the manager form within one screen on common mobile sizes; allow scrolling on shorter viewports rather than clipping controls.
 
 ## Edge cases
 
-- Customer skips the draft: still show the Google link.
-- LLM call fails or is not configured: explain that the AI draft is unavailable; let the customer write their own text or continue without one, and keep the Google link available.
-- Duplicate submissions: rate limit per device/IP per restaurant.
-- Customer closes the page mid-flow: save partial answers; ratings of 3 or below trigger the owner alert when submitted.
+- No selected topics: keep "Write my review" disabled and explain how to continue.
+- Gemini fails or is not configured: show the error, keep the draft editable for manual writing, offer retry, and leave the Google action available.
+- Empty manager message: disable submission and validate again on the server.
+- Telegram unavailable: keep the manager message saved, report that automatic notification failed, and advise speaking to staff.
+- Honeypot filled: do not save or notify; respond without exposing the spam check.
+- Too many manager messages: return a clear rate-limit error and keep the form contents available for retry later.
