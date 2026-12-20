@@ -14,7 +14,7 @@ fs.mkdirSync(dataDir, { recursive: true });
 if (!fs.existsSync(submissionsFile)) fs.writeFileSync(submissionsFile, "[]");
 
 app.use(express.json({ limit: "100kb" }));
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(path.join(__dirname, "public"), { index: false }));
 
 const restaurant = {
   id: "11111111-1111-1111-1111-111111111111",
@@ -54,6 +54,10 @@ const topicGroups = {
     seating: "Seating"
   }
 };
+
+app.get("/", (req, res) => {
+  res.redirect(302, `/r/${restaurant.slug}`);
+});
 
 const reviewDraftPrompt = `Write an editable review draft in the customer's voice using only the supplied topics.
 

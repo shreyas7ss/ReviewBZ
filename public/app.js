@@ -35,7 +35,7 @@ const state = {
 };
 
 const app = document.getElementById("app");
-const slug = window.location.pathname.split("/").filter(Boolean).pop();
+const slug = window.location.pathname.split("/").filter(Boolean).pop() || "biriyani-zone";
 
 async function init() {
   try {
