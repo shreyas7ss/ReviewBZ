@@ -274,17 +274,47 @@ async function copyAndOpenGoogle() {
     return;
   }
 
-  window.open(url, "_blank", "noopener,noreferrer");
   const text = document.getElementById("draftText")?.value.trim() || "";
+  let clipboardWrite = null;
+  let fallbackCopied = false;
+  if (text) {
+    try {
+      const result = navigator.clipboard?.writeText(text);
+      if (result) clipboardWrite = result.then(() => true, () => false);
+    } catch {}
+    fallbackCopied = copyTextFallback(text);
+  }
+
+  window.open(url, "_blank", "noopener,noreferrer");
   if (!text) {
     toast("Google opened. You can write your review there.");
     return;
   }
-  try {
-    await navigator.clipboard.writeText(text);
+
+  const copied = clipboardWrite ? await clipboardWrite : false;
+  if (copied || fallbackCopied) {
     toast("Review copied. Paste it on Google.");
-  } catch {
+  } else {
     toast("Google opened. Copy the draft manually before posting.");
+  }
+}
+
+function copyTextFallback(text) {
+  const area = document.createElement("textarea");
+  area.value = text;
+  area.setAttribute("readonly", "");
+  area.style.position = "fixed";
+  area.style.opacity = "0";
+  document.body.appendChild(area);
+  area.focus();
+  area.select();
+  area.setSelectionRange(0, area.value.length);
+  try {
+    return document.execCommand("copy");
+  } catch {
+    return false;
+  } finally {
+    area.remove();
   }
 }
 
